@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e27">
+<meta name="color-scheme" content="dark light">
+<title>Filament · Smart Energy Analysis</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0e27'/%3E%3Cpath d='M11 12l3.4 6.5L16 14l1.6 4.5L21 12' fill='none' stroke='%23ffb547' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="{{ url_for('static', filename='js/vendor/chart.umd.js') }}"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 32 32"><path d="M16 3a8 8 0 0 0-4.5 14.6c.9.7 1.5 1.7 1.5 2.9V22h6v-1.5c0-1.2.6-2.2 1.5-2.9A8 8 0 0 0 16 3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.5 11l2 4 1.5-3 1.5 3 2-4" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 26h6M14 29h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="5" rx="2"/><rect x="3" y="15" width="7.5" height="6" rx="2"/><rect x="13.5" y="11" width="7.5" height="10" rx="2"/></symbol>
+    <symbol id="i-devices" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v4"/></symbol>
+    <symbol id="i-forecast" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-models" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-savings" viewBox="0 0 24 24"><path d="M5 20c0-9 4-15 15-16 0 9-4 15-13 15"/><path d="M5 20c2-6 5-9 9-11"/></symbol>
+    <symbol id="i-live" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 8h7M8.5 11.5h7M8.5 8c4.5 0 4.5 5 0 5l5.5 4"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8.5 8.5 0 1 1 16 0"/><path d="M12 17l4-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.5 4.3 4.3 0 0 1 17.5 18H7z"/></symbol>
+  </defs>
+</svg>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand"><svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg><span>Filament</span></div>
+  <button class="ghost themeBtn" aria-label="Switch between light and dark theme"><svg class="i" aria-hidden="true"><use href="#i-theme"/></svg><span>Theme</span></button>
+</header>
+
+<aside class="nav">
+  <div class="brand"><svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg><span>Filament</span></div>
+  <nav aria-label="Main">
+    <a data-v="overview" class="on" href="#overview"><svg class="i" aria-hidden="true"><use href="#i-overview"/></svg><span>Overview</span></a>
+    <a data-v="devices" href="#devices"><svg class="i" aria-hidden="true"><use href="#i-devices"/></svg><span>Devices</span></a>
+    <a data-v="forecast" href="#forecast"><svg class="i" aria-hidden="true"><use href="#i-forecast"/></svg><span>Forecast</span></a>
+    <a data-v="models" href="#models"><svg class="i" aria-hidden="true"><use href="#i-models"/></svg><span>Models</span></a>
+    <a data-v="tips" href="#tips"><svg class="i" aria-hidden="true"><use href="#i-savings"/></svg><span>Savings</span></a>
+    <a data-v="live" href="#live"><svg class="i" aria-hidden="true"><use href="#i-live"/></svg><span>Live</span></a>
+  </nav>
+  <button class="ghost themeBtn" aria-label="Switch between light and dark theme"><svg class="i" aria-hidden="true"><use href="#i-theme"/></svg><span>Theme</span></button>
+</aside>
+
+<main>
+<div class="wrap">
+<!-- OVERVIEW -->
+<section id="overview" class="view on">
+  <header class="hero">
+    <div>
+      <h1>Your home used <b id="k-kwh">0</b> kWh in the last <span id="k-days">30</span> days</h1>
+      <p class="sub" id="k-span">Loading readings…</p>
+    </div>
+    <div class="delta" id="k-change"></div>
+  </header>
+  <div class="kpis">
+    <div class="kpi" style="--k:var(--amberf)"><span class="kic"><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></span><span class="kl">Estimated bill</span><strong id="k-cost">₹0</strong><small id="k-costnote"></small></div>
+    <div class="kpi" style="--k:var(--teal)"><span class="kic"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg></span><span class="kl">Daily average</span><strong><b id="k-daily">0</b><em>kWh</em></strong></div>
+    <div class="kpi" style="--k:var(--violet)"><span class="kic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="kl">Busiest hour</span><strong id="k-peak">–</strong></div>
+    <div class="kpi" style="--k:var(--coral)"><span class="kic"><svg class="i" aria-hidden="true"><use href="#i-devices"/></svg></span><span class="kl">Biggest user</span><strong id="k-top">–</strong><small id="k-share"></small></div>
+    <div class="kpi" style="--k:var(--teal)"><span class="kic"><svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg></span><span class="kl">CO₂ emitted</span><strong><b id="k-co2">0</b><em>kg</em></strong></div>
+  </div>
+  <div class="grid g-main">
+    <div class="panel">
+      <div class="ph"><h2>Consumption</h2>
+        <div class="ctrl"><div class="tabs" id="periodTabs"><button data-p="hourly">Hourly</button><button data-p="daily" class="on">Daily</button><button data-p="weekly">Weekly</button><button data-p="monthly">Monthly</button></div>
+        <select id="devSel" aria-label="Device"><option value="all">All devices</option></select></div></div>
+      <div class="chart tall"><canvas id="cConsumption" role="img" aria-label="Line chart of energy consumption over time"></canvas></div>
+      <p class="note" id="consNote"></p>
+    </div>
+    <div class="panel dial">
+      <div class="ph"><h2>A typical day</h2></div>
+      <div class="chart"><canvas id="cDial" role="img" aria-label="Polar chart of average energy use by hour of day"></canvas></div>
+      <p class="note" id="dialNote">Tap or hover a slice to see that hour.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="ph"><h2>When the house is busy</h2><span class="note" id="heat-info">Average kWh per hour. Tap or hover a cell.</span></div>
+    <div class="heatscroll" tabindex="0" role="group" aria-label="Weekly usage heatmap, scrolls sideways on small screens"><div id="heat" class="heat"></div></div>
+    <div class="legend" aria-hidden="true"><span class="swipe">Swipe sideways for more hours</span><span>Quiet</span><i></i><span>Busy</span></div>
+  </div>
+</section>
+
+<!-- DEVICES -->
+<section id="devices" class="view">
+  <header class="hero"><div><h1>Where the energy goes</h1><p class="sub">Last <span id="dDays">30</span> days, split by circuit.</p></div></header>
+  <div class="grid g-2">
+    <div class="panel"><div class="ph"><h2>Share of usage</h2></div><div class="chart"><canvas id="cShare" role="img" aria-label="Doughnut chart of energy share by circuit"></canvas></div></div>
+    <div class="panel"><div class="ph"><h2>Circuits</h2></div><div id="devList" class="devlist"></div></div>
+  </div>
+  <div class="panel"><div class="ph"><h2>Hourly profile by circuit</h2><span class="note">Click a legend item to hide it.</span></div><div class="chart tall"><canvas id="cProfile" role="img" aria-label="Stacked area chart of hourly profile by circuit"></canvas></div></div>
+  <div class="panel"><div class="ph"><h2>Matplotlib view</h2><span class="note">Rendered by the Flask API at /plot/devices.png</span></div><img id="mpl" alt="Bar chart of energy by device" class="mpl"></div>
+</section>
+
+<!-- FORECAST -->
+<section id="forecast" class="view">
+  <header class="hero"><div><h1>What the next <b id="fHoursLbl">24</b> hours look like</h1><p class="sub">Recursive forecasts from the baseline and the deep-learning model.</p></div></header>
+  <div class="panel">
+    <div class="ph"><div class="ctrl"><label class="range">Horizon <input type="range" id="fHours" min="12" max="168" step="12" value="24"><output id="fOut">24 h</output></label></div>
+      <div class="chips" id="fModels"><button data-m="lr" class="on">Linear Regression</button><button data-m="lstm" class="on" id="chipDeep">LSTM</button></div></div>
+    <div class="chart tall"><canvas id="cForecast" role="img" aria-label="Line chart of recorded and forecast hourly energy use"></canvas></div>
+  </div>
+  <div class="kpis three">
+    <div class="kpi" style="--k:var(--teal)"><span class="kic"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg></span><span class="kl">Expected use</span><strong><b id="f-kwh">0</b><em>kWh</em></strong></div>
+    <div class="kpi" style="--k:var(--amberf)"><span class="kic"><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></span><span class="kl">Expected cost</span><strong id="f-cost">₹0</strong></div>
+    <div class="kpi" style="--k:var(--coral)"><span class="kic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="kl">Highest load</span><strong id="f-peak">–</strong><small id="f-peakv"></small></div>
+  </div>
+</section>
+
+<!-- MODELS -->
+<section id="models" class="view">
+  <header class="hero"><div><h1>How well the models predict</h1><p class="sub" id="mSub"></p></div></header>
+  <div class="grid g-2 g-models">
+    <div class="panel"><div class="ph"><h2>Test-set scores</h2></div><div class="tscroll"><table id="mTable" class="tbl"></table></div>
+      <div class="chart short"><canvas id="cMetric" role="img" aria-label="Bar chart comparing model errors"></canvas></div></div>
+    <div class="panel"><div class="ph"><h2>Training loss</h2></div><div class="chart"><canvas id="cLoss" role="img" aria-label="Line chart of training and validation loss"></canvas></div>
+      <p class="note" id="mParams"></p></div>
+  </div>
+  <div class="panel"><div class="ph"><h2>Actual vs predicted on the held-out test set</h2></div><div class="chart tall"><canvas id="cTest" role="img" aria-label="Line chart of actual versus predicted energy on the test set"></canvas></div></div>
+  <div class="panel whatif">
+    <div class="ph"><h2>Try a prediction</h2><span class="note">Enter the recent hourly load and pick an hour.</span></div>
+    <div class="wf">
+      <label>Recent load <input type="number" id="wRecent" value="1.5" step="0.1" min="0"> <small>kWh per hour</small></label>
+      <label>Hour of day <input type="range" id="wHour" min="0" max="23" value="19"><output id="wHourOut">19:00</output></label>
+      <label class="check"><input type="checkbox" id="wWeekend"> Weekend</label>
+      <button id="wGo" class="primary">Predict next hour</button>
+    </div>
+    <div class="wres" id="wRes"></div>
+  </div>
+</section>
+
+<!-- SAVINGS -->
+<section id="tips" class="view">
+  <header class="hero"><div><h1>Ways to cut your bill</h1><p class="sub">Tick the changes you plan to make and watch the monthly saving add up.</p></div></header>
+  <div class="saveWrap">
+    <div class="ring" id="ring"><div><strong id="sv-inr">₹0</strong><span>saved per month</span></div></div>
+    <div class="saveStats"><p><b id="sv-kwh">0</b> kWh less each month</p><p><b id="sv-co2">0</b> kg less CO₂</p><p id="sv-pct" class="note"></p></div>
+  </div>
+  <div id="tipList" class="tips"></div>
+</section>
+
+<!-- LIVE -->
+<section id="live" class="view">
+  <header class="hero"><div><h1><b id="lTotal">0</b> W at <span id="lTime">–</span></h1><p class="sub">Replays the recorded readings, one every 2 seconds. Send live readings to <code>POST /api/ingest</code>.</p></div></header>
+  <div class="panel"><div class="ph"><h2>Whole-home load</h2><button class="ghost" id="spike">Simulate a sensor reading</button></div><div class="chart short"><canvas id="cLive" role="img" aria-label="Live line chart of whole-home load in watts"></canvas></div></div>
+  <div id="tiles" class="tiles"></div>
+</section>
+<footer class="foot">Data: Appliance-Level Electricity Consumption Dataset, Kianpoor &amp; Hoff, UiT The Arctic University of Norway (DOI 10.18710/D3RK2I).</footer>
+</div>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>
